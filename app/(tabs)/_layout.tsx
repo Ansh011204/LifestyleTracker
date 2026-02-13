@@ -8,26 +8,40 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const theme = Colors[colorScheme ?? 'light'];
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        tabBarActiveTintColor: theme.tint,
+        tabBarInactiveTintColor: 'gray',
+        headerShown: true,
         tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: {
+          height: 65,
+          paddingBottom: 8,
+        },
+      }}
+    >
+      {/* Home Tab */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="house.fill" color={color} />
+          ),
         }}
       />
+
+      {/* Sleep Tab */}
       <Tabs.Screen
-        name="explore"
+        name="sleep"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Sleep',
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="moon.fill" color={color} />
+          ),
         }}
       />
     </Tabs>
